@@ -1,0 +1,6 @@
+{
+  "name": "A Universe Made for You",
+  "description": "An immersive 3D romantic birthday surprise website crafted with deep burgundy aesthetics, glowing 3D hearts, floating rose petals, personal memories, a handwritten love letter, and a playable cinematic memory recap film.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
