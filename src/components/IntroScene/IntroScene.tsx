@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, ChevronDown } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
 interface IntroSceneProps {
   introLineOne: string;
@@ -32,18 +32,8 @@ export const IntroScene: React.FC<IntroSceneProps> = ({
   return (
     <section
       id="intro"
-      className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-6 py-14 text-center sm:py-20"
+      className="relative z-20 flex min-h-screen w-full flex-col items-center justify-center px-6 py-14 text-center sm:py-20"
     >
-      {/* Top quiet dedication */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        className="text-xs tracking-[0.26em] text-[#e4c38e]/85 uppercase"
-      >
-        A Private Birthday Dedication
-      </motion.div>
-
       {/* Center poetic framing positioned carefully around the 3D floating heart */}
       <div className="my-auto flex w-full max-w-3xl flex-col items-center justify-end pt-44 sm:pt-56">
         <motion.p
@@ -89,17 +79,6 @@ export const IntroScene: React.FC<IntroSceneProps> = ({
           </button>
         </motion.div>
       </div>
-
-      {/* Bottom whisper */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.72 }}
-        transition={{ delay: 2.3, duration: 1.0 }}
-        className="flex flex-col items-center gap-1.5 text-[11px] tracking-[0.18em] text-[#cbb9be] uppercase"
-      >
-        <span>Sound unlocks gently when opened</span>
-        <ChevronDown className="h-3.5 w-3.5 text-[#e4c38e]/70" aria-hidden="true" />
-      </motion.div>
     </section>
   );
 };

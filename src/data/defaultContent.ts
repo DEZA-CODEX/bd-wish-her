@@ -3,26 +3,54 @@ import type { UniverseContent } from '../types/content';
 export const DEFAULT_CONTENT: UniverseContent = {
   wifeName: 'My Love',
   senderName: 'Forever Yours',
-  introLineOne: 'Someone very special has a surprise waiting for her...',
+  introLineOne: 'Someone very special has a surprise waiting for you...',
   introLineTwo: 'Are you ready, my love?',
-  birthdayHeadline: 'Happy Birthday, My Love',
+  birthdayHeadline: 'Happy born day thanagameyyyy',
   birthdaySubtitle: 'To the most beautiful person in my universe.',
   mainMessage:
     'Every moment with you is a memory, every memory is a heartbeat, and every heartbeat belongs to you.',
   letterHeading: 'A Little Something From My Heart...',
-  letterGreeting: 'My dearest love,',
-  letterBody: `Every single day with you feels like the softest blessing my heart could ever ask for.
+  letterGreeting: 'To the prettiest thought that lives rent-free in my heart,',
+  letterBody: `Happy Birthday, my Dhansssss! 🥹❤️
 
-You are the quiet warmth at the start of every morning and the sweetest peace at the end of every night. Every laugh we share, every glance across a crowded room, every simple walk together becomes a treasure I want to keep forever.
+If I were asked to describe you, I'd probably run out of words before I could even finish. There's something about you that makes ordinary moments feel magical and the simplest things feel worth remembering.
 
-Thank you for being my safe place, my brightest smile, and my favorite story. On your birthday, I just want to remind you how deeply you are loved, how endlessly you are admired, and how grateful my heart is to walk this life beside you.
+You're the kind of beautiful that doesn't end with what my eyes see. It's in your smile, your little expressions, your voice, your craziness and all those tiny things you probably don't even realise I admire.
 
-Always know that wherever life carries us, my hand will reach for yours, and my heart will always choose you — today, tomorrow, and every lifetime after.`,
-  letterClosing: 'With all my heart and forever yours,',
-  letterSignature: 'Your Loving Husband',
+Sometimes I wish I could pause time just to look at you a little longer, steal a few more kisses, hold you a little tighter and whisper how incredibly beautiful you are.
+
+I don't just want to be the reason behind your smile; I want to be the one who gets lost in it. I want to be hopelessly romantic with you, ridiculously affectionate with you and endlessly fascinated by you.
+
+**உன்னைப் பார்க்கும் ஒவ்வொரு நொடியும்
+புதிதாய் பிறக்கிறது என் காதல்...**
+
+உன் புன்னகையில் கவிதை தேடுகிறேன்,
+உன் விழிகளில் என் உலகம் காண்கிறேன்,
+உன் இதழ்களில் முத்தமாய் மலர்கிறேன்,
+உன் அணைப்பில் என்னையே மறக்கிறேன்! 🤍
+
+காதலிக்க ஆயிரம் காரணங்கள் இருந்தாலும்,
+ஆசைப்பட ஒரே ஒரு காரணம் போதும்...
+அது நீதான், என் அழகான காதலியே! 🫦
+
+If love had a favourite face, I'd choose yours. If desire had a favourite destination, it'd always lead me to you. And if I could choose one beautiful feeling to experience over and over again, it'd be falling for you.
+
+May this birthday bring you the kind of happiness that makes your eyes sparkle and your heart smile.
+
+Stay beautiful, stay crazy, stay my favourite girl.
+
+**Happy Birthday, my one and only Dhans!** ❤️
+
+Forever your admirer, your lover and your biggest fan!
+
+Muahhhhhhhhhhhhh! 💋💋
+
+Love youuuuu wifeyyyyy! 🫶💝`,
+  letterClosing: '',
+  letterSignature: 'mohan',
   recapEndingQuote:
     'And through every moment, every smile, every memory...\nI will always choose you.',
-  recapFinalLine: 'Happy Birthday, My Love',
+  recapFinalLine: 'Happy born day thanagameyyyy',
   foreverLineOne: 'One lifetime is not enough to love you.',
   foreverLineTwo:
     "I don't just want to celebrate your birthday.\nI want to celebrate every beautiful moment that I get to spend with you.",

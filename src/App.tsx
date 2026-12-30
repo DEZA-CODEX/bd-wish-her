@@ -5,9 +5,8 @@
 
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { CONTENT_STORAGE_KEY, DEFAULT_CONTENT } from './data/defaultContent';
-import type { MemoryPhoto, UniverseContent } from './types/content';
-import { getAllMediaAssets } from './utils/mediaStore';
+import { DEFAULT_CONTENT } from './data/defaultContent';
+import type { MemoryPhoto } from './types/content';
 import { audioEngine } from './utils/audioEngine';
 import { HeartCanvas3D } from './components/IntroScene/HeartCanvas3D';
 import { IntroScene } from './components/IntroScene/IntroScene';
@@ -26,29 +25,8 @@ import { RomanticCursorTrail } from './components/shared/RomanticCursorTrail';
 import { ThangameyPopup } from './components/ForeverSection/ThangameyPopup';
 import { EXTRA_MOMENT_PHOTOS } from './data/extraMoments';
 
-function loadSavedContent(): UniverseContent {
-  try {
-    const raw = window.localStorage.getItem(CONTENT_STORAGE_KEY);
-    if (!raw) return DEFAULT_CONTENT;
-    const parsed = JSON.parse(raw) as Partial<UniverseContent>;
-    return {
-      ...DEFAULT_CONTENT,
-      ...parsed,
-      memories:
-        Array.isArray(parsed.memories) && parsed.memories.length > 0
-          ? parsed.memories.filter((m) => !m.isUploaded)
-          : DEFAULT_CONTENT.memories,
-    };
-  } catch {
-    return DEFAULT_CONTENT;
-  }
-}
-
 export default function App() {
-  const [content] = useState<UniverseContent>(loadSavedContent);
-  const [savedUploadedPhotos, setSavedUploadedPhotos] = useState<MemoryPhoto[]>([]);
-  const [savedVideoUrl, setSavedVideoUrl] = useState<string | null>(null);
-  const [savedVideoName, setSavedVideoName] = useState<string | null>(null);
+  const content = DEFAULT_CONTENT;
 
   const [isOpened, setIsOpened] = useState(false);
   const [burstSignal, setBurstSignal] = useState(0);
@@ -56,45 +34,6 @@ export default function App() {
   const [audioState, setAudioState] = useState(() => audioEngine.getState());
   const [showEndPopup, setShowEndPopup] = useState(false);
   const [popupArmed, setPopupArmed] = useState(true);
-
-  // Restore any content media already saved in IndexedDB so nothing previously added is lost
-  useEffect(() => {
-    let active = true;
-    const objectUrls: string[] = [];
-
-    getAllMediaAssets().then((assets) => {
-      if (!active) return;
-      const photos: MemoryPhoto[] = [];
-      for (const asset of assets) {
-        const url = URL.createObjectURL(asset.blob);
-        objectUrls.push(url);
-        if (asset.kind === 'photo') {
-          photos.push({
-            id: asset.id,
-            src: url,
-            caption: asset.caption || 'Another beautiful memory with you.',
-            momentTag: asset.momentTag || 'Our Memory',
-            orientation: asset.orientation || 'landscape',
-            isUploaded: true,
-          });
-        } else if (asset.kind === 'video') {
-          setSavedVideoUrl(url);
-          setSavedVideoName(asset.name);
-        } else if (asset.kind === 'audio') {
-          audioEngine.setCustomTrack(url, asset.name);
-          setAudioState(audioEngine.getState());
-        }
-      }
-      if (photos.length > 0) {
-        setSavedUploadedPhotos(photos);
-      }
-    });
-
-    return () => {
-      active = false;
-      objectUrls.forEach((u) => URL.revokeObjectURL(u));
-    };
-  }, []);
 
   useEffect(() => {
     if (!isOpened) return;
@@ -153,7 +92,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isOpened, popupArmed, showEndPopup]);
 
-  const allMemories = [...content.memories, ...savedUploadedPhotos];
+  const allMemories = content.memories;
   const recapMemories: MemoryPhoto[] = [
     ...allMemories,
     ...EXTRA_MOMENT_PHOTOS.map((p) => ({
@@ -241,8 +180,8 @@ export default function App() {
                 memories={recapMemories}
                 endingQuote={content.recapEndingQuote}
                 finalLine={content.recapFinalLine}
-                uploadedVideoUrl={savedVideoUrl}
-                uploadedVideoName={savedVideoName}
+                uploadedVideoUrl={null}
+                uploadedVideoName={null}
               />
 
               <ForeverSection

@@ -57,6 +57,20 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({
 
   const paragraphs = body.split(/\n{2,}/);
 
+  const renderFormattedText = (text: string) => {
+    const parts = text.split(/(\*\*[\s\S]*?\*\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return (
+          <strong key={i} className="font-semibold text-[#5a0d26]">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      return <React.Fragment key={i}>{part}</React.Fragment>;
+    });
+  };
+
   const handleOpenEnvelope = () => {
     setIsOpened(true);
     audioEngine.playShimmerChime();
@@ -160,7 +174,7 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}
-                  className="font-script text-4xl text-[#7c1939] sm:text-5xl"
+                  className="font-script text-3xl leading-snug text-[#7c1939] sm:text-4xl"
                 >
                   {greeting}
                 </motion.p>
@@ -174,12 +188,15 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({
                       viewport={{ once: true, amount: 0.35 }}
                       transition={{
                         duration: 0.75,
-                        delay: Math.min(idx * 0.14, 0.56),
+                        delay: Math.min(idx * 0.08, 0.4),
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="whitespace-pre-line font-serif text-[1.16rem] leading-[1.9] text-[#2c121b] sm:text-[1.28rem]"
+                      className="whitespace-pre-line font-serif text-[1.14rem] leading-[1.95] text-[#2c121b] sm:text-[1.24rem]"
+                      style={{
+                        fontFamily: "'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif",
+                      }}
                     >
-                      {para}
+                      {renderFormattedText(para)}
                     </motion.p>
                   ))}
                 </div>
@@ -192,7 +209,9 @@ export const LoveLetter: React.FC<LoveLetterProps> = ({
                   transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                   className="mt-12 border-t border-[#8e294b]/18 pt-8"
                 >
-                  <p className="font-serif text-lg italic text-[#63263a]">{closing}</p>
+                  {closing.trim().length > 0 && (
+                    <p className="font-serif text-lg italic text-[#63263a]">{closing}</p>
+                  )}
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
                     <p className="font-script text-4xl text-[#7c1939] sm:text-5xl">{signature}</p>
                     <div
